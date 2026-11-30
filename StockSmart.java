@@ -381,6 +381,9 @@ class Movimentacao {
     public Produto getProduto() { return produto; }
     public TipoMovimentacao getTipo() { return tipo; }
     public int getQuantidade() { return quantidade; }
+    public int getSaldo() { return saldo; }
+    public String getResponsavel() { return responsavel; }
+    public LocalDateTime getData() { return data; }
 }
 
 interface EstoqueObserver {
@@ -401,6 +404,8 @@ class PainelAlertas implements EstoqueObserver {
                     + " un. (mínimo " + p.getQuantidadeMinima() + ")");
         }
     }
+
+    public java.util.Collection<String> getAlertas() { return alertas.values(); }
 
     public void exibir() {
         System.out.println("\n---------- ALERTAS ----------");
@@ -426,6 +431,12 @@ class Reposicao implements EstoqueObserver {
         } else {
             lista.remove(p);
         }
+    }
+
+    public List<Produto> getLista() { return lista; }
+
+    public int quantidadeSugerida(Produto p) {
+        return Math.max(1, p.getQuantidadeMinima() * 2 - p.getQuantidade());
     }
 
     public void exibir() {

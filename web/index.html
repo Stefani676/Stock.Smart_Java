@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockSmart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+    <div class="marca">
+        <span class="logo">S</span>
+        <div>
+            <h1>StockSmart</h1>
+            <p>Controle de estoque</p>
+        </div>
+    </div>
+    <label class="responsavel">
+        Responsável
+        <input id="responsavel" type="text" placeholder="Seu nome">
+    </label>
+</header>
+
+<nav class="abas">
+    <button class="aba ativa" data-aba="painel">Painel</button>
+    <button class="aba" data-aba="produtos">Produtos</button>
+    <button class="aba" data-aba="movimentar">Movimentar</button>
+    <button class="aba" data-aba="cadastrar">Cadastrar</button>
+    <button class="aba" data-aba="historico">Histórico</button>
+    <button class="aba" data-aba="relatorios">Relatórios</button>
+</nav>
+
+<main>
+    <!-- PAINEL -->
+    <section id="painel" class="secao ativa">
+        <div class="kpis">
+            <div class="kpi"><span>Produtos ativos</span><strong id="kpi-ativos">–</strong></div>
+            <div class="kpi"><span>Unidades em estoque</span><strong id="kpi-unidades">–</strong></div>
+            <div class="kpi"><span>Valor em estoque</span><strong id="kpi-valor">–</strong></div>
+            <div class="kpi alerta"><span>Alertas</span><strong id="kpi-alertas">–</strong></div>
+        </div>
+        <div class="grade-2">
+            <div class="cartao">
+                <h2>Alertas</h2>
+                <ul id="lista-alertas" class="alertas"></ul>
+            </div>
+            <div class="cartao">
+                <h2>Lista de reposição</h2>
+                <table>
+                    <thead><tr><th>Produto</th><th class="num">Atual</th><th class="num">Comprar</th><th></th></tr></thead>
+                    <tbody id="tabela-reposicao"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="produtos" class="secao">
+        <div class="cartao">
+            <div class="cabecalho-cartao">
+                <h2>Produtos</h2>
+                <input id="busca" type="search" placeholder="Pesquisar por nome ou código">
+            </div>
+            <div class="rolagem">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Código</th><th>Nome</th><th>Categoria</th>
+                        <th class="num">Preço</th><th class="num">Qtd</th><th class="num">Mín</th>
+                        <th>Situação</th><th>Verificação</th><th></th>
+                    </tr>
+                    </thead>
+                    <tbody id="tabela-produtos"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- MOVIMENTAR -->
+    <section id="movimentar" class="secao">
+        <div class="grade-2">
+            <form id="form-entrada" class="cartao">
+                <h2>Registrar entrada</h2>
+                <label>Produto <select name="codigo" class="select-produtos" required></select></label>
+                <label>Quantidade recebida <input name="quantidade" type="number" min="1" required></label>
+                <button type="submit" class="btn primario">Registrar entrada</button>
+            </form>
+            <form id="form-saida" class="cartao">
+                <h2>Registrar saída</h2>
+                <label>Produto <select name="codigo" class="select-produtos" required></select></label>
+                <p class="dica" id="disponivel-saida"></p>
+                <label>Tipo
+                    <select name="tipo">
+                        <option value="1">Venda</option>
+                        <option value="2">Retirada interna</option>
+                        <option value="3">Perda</option>
+                    </select>
+                </label>
+                <label>Quantidade <input name="quantidade" type="number" min="1" required></label>
+                <button type="submit" class="btn primario">Registrar saída</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- CADASTRAR -->
+    <section id="cadastrar" class="secao">
+        <form id="form-cadastro" class="cartao estreito">
+            <h2>Cadastrar produto</h2>
+            <label>Tipo
+                <select name="tipo" id="tipo-produto">
+                    <option value="1">Alimento</option>
+                    <option value="2">Vestuário</option>
+                    <option value="3">Eletrônico</option>
+                </select>
+            </label>
+            <div class="linha">
+                <label>Código <input name="codigo" required></label>
+                <label class="largo">Nome <input name="nome" required></label>
+            </div>
+            <div class="linha">
+                <label>Preço (R$) <input name="preco" type="number" step="0.01" min="0" required></label>
+                <label>Qtd inicial <input name="quantidade" type="number" min="0" required></label>
+                <label>Qtd mínima <input name="minimo" type="number" min="0" required></label>
+            </div>
+            <div class="extra" data-tipo="1">
+                <label>Validade <input name="validade" type="date"></label>
+            </div>
+            <div class="extra linha" data-tipo="2" hidden>
+                <label>Tamanho <input name="tamanho"></label>
+                <label>Cor <input name="cor"></label>
+            </div>
+            <div class="extra" data-tipo="3" hidden>
+                <label>Garantia (meses) <input name="garantia" type="number" min="0"></label>
+            </div>
+            <button type="submit" class="btn primario">Cadastrar</button>
+        </form>
+    </section>
+
+    <!-- HISTÓRICO -->
+    <section id="historico" class="secao">
+        <div class="cartao">
+            <h2>Histórico de movimentações</h2>
+            <div class="rolagem">
+                <table>
+                    <thead>
+                    <tr><th>Data</th><th>Tipo</th><th>Produto</th><th class="num">Qtd</th><th class="num">Saldo</th><th>Responsável</th></tr>
+                    </thead>
+                    <tbody id="tabela-historico"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- RELATÓRIOS -->
+    <section id="relatorios" class="secao">
+        <div class="grade-2">
+            <div class="cartao">
+                <h2>Estoque baixo ou esgotado</h2>
+                <ul id="rel-baixo" class="lista-simples"></ul>
+            </div>
+            <div class="cartao">
+                <h2>Total de saídas por produto</h2>
+                <div id="rel-saidas" class="barras"></div>
+            </div>
+        </div>
+        <div class="cartao">
+            <h2>Verificação dos produtos</h2>
+            <table>
+                <thead><tr><th>Produto</th><th>Verificação</th></tr></thead>
+                <tbody id="rel-verificacao"></tbody>
+            </table>
+            <p class="total">Valor total em estoque: <strong id="rel-valor"></strong></p>
+        </div>
+    </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
